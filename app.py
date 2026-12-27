@@ -13,6 +13,25 @@ st.set_page_config(
 st.markdown(
     """
 <style>
+/* Giữ chữ đậm rõ nét trên điện thoại */
+html, body, .stApp {
+    color: #1A120B !important;
+    -webkit-font-smoothing: antialiased;
+}
+[data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] label,
+.stMarkdown p {
+    color: #1A120B !important;
+    opacity: 1 !important;
+}
+/* Giữ chữ trắng trên banner cam và nút cam */
+.hero-box, .hero-box *,
+.stButton > button, .stButton > button * {
+    color: #FFFFFF !important;
+}
     @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
 
     html, body, [class*="css"] {
