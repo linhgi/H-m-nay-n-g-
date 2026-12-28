@@ -131,6 +131,25 @@ EXTRA_DISHES = [
     {"name": "Chè khúc bạch", "group": "Tráng miệng", "price": "25k - 40k", "region": "Phổ biến", "desc": "Vị ngọt mát, béo nhẹ từ sữa và hạnh nhân"},
     {"name": "Trà sữa trân châu", "group": "Tráng miệng", "price": "25k - 50k", "region": "Phổ biến", "desc": "Vị ngọt béo, có sữa, hợp giới trẻ"},
     {"name": "Chè bưởi cốt dừa", "group": "Tráng miệng", "price": "20k - 35k", "region": "Miền Nam", "desc": "Vị ngọt thanh, cùi bưởi giòn"},
+    # --- Bổ sung thêm Tráng miệng ---
+    {"name": "Tàu hũ trân châu đường đen", "group": "Tráng miệng", "price": "20k - 35k", "region": "Phổ biến", "desc": "Mềm mịn thanh mát, ăn kèm trân châu dẻo ngọt vị đường đen."},
+    {"name": "Sữa chua trân châu Hạ Long", "group": "Tráng miệng", "price": "25k - 40k", "region": "Miền Bắc", "desc": "Sữa chua dẻo mát lạnh kết hợp trân châu cốt dừa béo ngậy."},
+    {"name": "Chè thái sầu riêng", "group": "Tráng miệng", "price": "30k - 45k", "region": "Miền Nam", "desc": "Đậm vị sầu riêng, mít, thạch giòn và nước cốt dừa béo."},
+    {"name": "Chè đậu đen nước cốt dừa", "group": "Tráng miệng", "price": "15k - 30k", "region": "Phổ biến", "desc": "Đậu đen ninh mềm bùi, chan cốt dừa thơm ngậy, thêm dừa khô."},
+    {"name": "Chè sương sa hạt lựu", "group": "Tráng miệng", "price": "20k - 35k", "region": "Miền Nam", "desc": "Nhiều màu sắc bắt mắt, hạt lựu giòn sần sật thanh mát."},
+    {"name": "Bánh flan caramel", "group": "Tráng miệng", "price": "15k - 30k", "region": "Phổ biến", "desc": "Béo ngậy trứng sữa, lớp caramel đắng nhẹ thơm lừng."},
+    {"name": "Rau câu dừa", "group": "Tráng miệng", "price": "15k - 30k", "region": "Miền Nam", "desc": "Giòn mát vị nước dừa tươi và lớp cốt dừa béo phía trên."},
+    {"name": "Kem xôi dừa", "group": "Tráng miệng", "price": "25k - 45k", "region": "Phổ biến", "desc": "Kem dừa mát lạnh ăn kèm xôi lá dứa dẻo và dừa nướng."},
+    {"name": "Hoa quả dầm sữa chua", "group": "Tráng miệng", "price": "25k - 40k", "region": "Phổ biến", "desc": "Trái cây tươi theo mùa trộn sữa chua, sữa đặc, đá bào."},
+    {"name": "Chè hạt sen long nhãn", "group": "Tráng miệng", "price": "25k - 45k", "region": "Miền Bắc", "desc": "Hạt sen bùi bọc trong cùi nhãn ngọt thanh, mát người."},
+    {"name": "Chè bà ba", "group": "Tráng miệng", "price": "20k - 35k", "region": "Miền Nam", "desc": "Khoai môn, đậu xanh, bột báng ninh cốt dừa béo thơm."},
+    {"name": "Sương sáo hạt é", "group": "Tráng miệng", "price": "15k - 25k", "region": "Phổ biến", "desc": "Thạch sương sáo thanh nhiệt, hạt é giòn mát nhẹ bụng."},
+    {"name": "Bánh chuối nướng", "group": "Tráng miệng", "price": "20k - 35k", "region": "Miền Nam", "desc": "Chuối nếp nướng thơm lừng, chan nước cốt dừa rắc đậu phộng."},
+    {"name": "Bánh cam / Bánh rán mật", "group": "Tráng miệng", "price": "15k - 25k", "region": "Miền Bắc", "desc": "Vỏ nếp chiên giòn bọc đường mật, nhân đậu xanh bùi ngọt."},
+    {"name": "Tiramisu", "group": "Tráng miệng", "price": "35k - 60k", "region": "Quốc tế", "desc": "Bánh mềm ẩm thơm vị cà phê, cacao và kem phô mai béo nhẹ."},
+    {"name": "Panna cotta trái cây", "group": "Tráng miệng", "price": "25k - 45k", "region": "Quốc tế", "desc": "Kem sữa núng nính mềm tan kèm sốt dâu/chanh dây chua ngọt."},
+    {"name": "Bingsu xoài / dâu", "group": "Tráng miệng", "price": "50k - 90k", "region": "Quốc tế", "desc": "Đá bào tuyết sữa mịn mát lạnh phủ trái cây tươi."},
+    {"name": "Trà đào cam sả", "group": "Tráng miệng", "price": "25k - 45k", "region": "Phổ biến", "desc": "Chua ngọt thanh mát, thơm mùi sả và miếng đào giòn."},
 ]
 LOCAL_SPECIALTIES = {
     # --- MIỀN BẮC (25 tỉnh/thành) ---
