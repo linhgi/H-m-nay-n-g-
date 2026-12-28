@@ -18,46 +18,44 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Khởi tạo session state
-if "current_dish" not in st.session_state:
-    st.session_state["current_dish"] = None
-if "selected_group" not in st.session_state:
-    st.session_state["selected_group"] = "Tất cả"
-if "saved_dishes" not in st.session_state:
-    st.session_state["saved_dishes"] = []
-if "show_recipe" not in st.session_state:
-    st.session_state["show_recipe"] = False
-if "show_menu" not in st.session_state:
-    st.session_state["show_menu"] = False
+for k, v in {
+    "current_dish": None,
+    "selected_group": "Tất cả",
+    "saved_dishes": [],
+    "show_recipe": False,
+    "show_menu": False,
+}.items():
+    if k not in st.session_state:
+        st.session_state[k] = v
 
 # ==========================================
-# CSS GIAO DIỆN KEM CHẤM BI & NÂU ẤM
+# CSS GIAO DIỆN ĐÚNG MẪU KEM CHẤM BI & NÂU ẤM
 # ==========================================
 st.markdown(
     """
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
     :root {
-        --bg-cream: #FBF4E9;
-        --bg-card: #FFFDF9;
-        --bg-soft: #F7EFE4;
-        --brown: #9E7B56;
-        --brown-dark: #7D5E3E;
-        --ink: #3B2F2F;
-        --ink-muted: #7A695A;
-        --border: #E8DBC8;
+        --cream-bg: #F6EFE6;
+        --cream-card: #FFFDF9;
+        --cream-box: #F5ECE1;
+        --brown: #9E7E5F;
+        --brown-dark: #7E6044;
+        --ink: #3B3028;
+        --muted: #8C7A6B;
+        --border: #E5D7C6;
     }
 
     html, body, .stApp, [data-testid="stAppViewContainer"] {
-        background-color: var(--bg-cream) !important;
-        background-image: radial-gradient(#E8D8C3 1.4px, transparent 1.4px) !important;
-        background-size: 22px 22px !important;
+        background-color: var(--cream-bg) !important;
+        background-image: radial-gradient(#E6D7C5 1.3px, transparent 1.3px) !important;
+        background-size: 20px 20px !important;
         color: var(--ink) !important;
         font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif !important;
         -webkit-font-smoothing: antialiased;
     }
 
-    /* Khóa chữ đậm rõ nét chống Dark Mode điện thoại */
+    /* Chống Dark Mode điện thoại làm xám chữ */
     .stApp p, .stApp span, .stApp label, .stApp li,
     [data-testid="stWidgetLabel"] p,
     [data-testid="stMarkdownContainer"] p {
@@ -65,100 +63,111 @@ st.markdown(
         opacity: 1 !important;
     }
 
-    [data-testid="stSidebar"] {
-        background-color: var(--bg-soft) !important;
-        border-right: 1px solid var(--border);
+    .block-container {
+        max-width: 900px !important;
+        padding-top: 1.2rem !important;
+        padding-bottom: 2.5rem !important;
     }
 
-    .block-container {
-        max-width: 920px !important;
-        padding-top: 1.4rem !important;
-        padding-bottom: 2.5rem !important;
+    /* Khung trắng chứa toàn bộ app giống mẫu */
+    .outer-panel {
+        background: var(--cream-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 22px 24px 22px;
+        box-shadow: 0 8px 24px rgba(59, 48, 40, 0.06);
+        margin-top: -10px;
     }
 
     /* Viền ren lượn sóng trên & dưới banner */
     .lace-top, .lace-bottom {
-        height: 16px;
+        height: 15px;
         width: 100%;
         background-repeat: repeat-x;
-        background-size: 28px 16px;
+        background-size: 26px 15px;
     }
     .lace-top {
-        background-image: radial-gradient(circle at 14px 16px, transparent 10px, #FFFFFF 10.5px);
+        background-image: radial-gradient(circle at 13px 15px, transparent 9.5px, #FFFFFF 10px);
         border-top-left-radius: 18px;
         border-top-right-radius: 18px;
         margin-bottom: -1px;
     }
     .lace-bottom {
-        background-image: radial-gradient(circle at 14px 0px, transparent 10px, #FFFFFF 10.5px);
+        background-image: radial-gradient(circle at 13px 0px, transparent 9.5px, #FFFFFF 10px);
         border-bottom-left-radius: 18px;
         border-bottom-right-radius: 18px;
         margin-top: -1px;
     }
 
     /* Banner chính */
-    .hero-banner {
+    .hero-wrap {
+        position: relative;
         background:
-            linear-gradient(120deg, rgba(46, 31, 20, 0.78) 0%, rgba(79, 55, 36, 0.58) 55%, rgba(46, 31, 20, 0.72) 100%),
-            radial-gradient(circle at 75% 40%, #D9A679 0%, #8E6240 48%, #4A3222 100%);
-        border-radius: 0;
-        padding: 46px 38px;
-        box-shadow: 0 10px 28px rgba(74, 50, 34, 0.14);
+            linear-gradient(110deg, rgba(43, 30, 20, 0.80) 0%, rgba(69, 49, 34, 0.56) 55%, rgba(43, 30, 20, 0.72) 100%),
+            radial-gradient(circle at 72% 45%, #D9A77A 0%, #8C6242 48%, #473121 100%);
+        padding: 44px 36px 56px 36px;
+        box-shadow: 0 10px 26px rgba(59, 48, 40, 0.14);
         margin-bottom: 0;
     }
-    .hero-banner, .hero-banner * {
+    .hero-wrap, .hero-wrap * {
         color: #FFFFFF !important;
     }
     .hero-eyebrow {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        letter-spacing: 1.8px;
+        letter-spacing: 1.6px;
         text-transform: uppercase;
-        opacity: 0.92 !important;
+        opacity: 0.9 !important;
         margin-bottom: 6px;
     }
     .hero-title {
         font-family: 'Dancing Script', cursive !important;
         font-size: clamp(2.8rem, 6vw, 4.2rem);
         font-weight: 700;
-        line-height: 1.1;
-        margin: 0 0 12px 0;
+        line-height: 1.08;
+        margin: 0 0 10px 0;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
     .hero-sub {
-        font-size: 0.98rem;
-        max-width: 440px;
+        font-size: 0.96rem;
+        max-width: 430px;
         line-height: 1.55;
         margin: 0;
-        opacity: 0.94 !important;
+        opacity: 0.95 !important;
     }
 
-    /* Khung gợi ý món */
+    /* Đẩy nút Quay món! trắng lên nằm trong banner giống ảnh */
+    div[data-testid="stButton"]:has(button[kind="secondary"].spin-marker),
+    .spin-anchor + div[data-testid="stVerticalBlock"] {
+        position: relative;
+    }
+
+    /* Hộp gợi ý món ở giữa */
     .suggest-box {
-        background-color: var(--bg-soft);
+        background-color: var(--cream-box);
         border: 1.5px solid var(--border);
-        border-radius: 18px;
-        padding: 28px 24px;
+        border-radius: 16px;
+        padding: 30px 22px;
         text-align: center;
         margin: 14px 0 16px 0;
     }
     .suggest-label {
-        font-size: 0.85rem;
-        color: var(--ink-muted) !important;
+        font-size: 0.84rem;
+        color: var(--muted) !important;
         font-weight: 600;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
+    }
+    .suggest-empty {
+        font-style: italic;
+        font-size: 1.02rem;
+        color: var(--muted) !important;
+        margin: 4px 0 0 0;
     }
     .suggest-dish {
         font-size: 1.65rem;
         font-weight: 700;
         color: var(--brown-dark) !important;
-        margin: 4px 0 8px 0;
-    }
-    .suggest-empty {
-        font-style: italic;
-        font-size: 1.05rem;
-        color: var(--ink-muted) !important;
-        margin: 6px 0;
+        margin: 6px 0 8px 0;
     }
     .pill-tag {
         display: inline-block;
@@ -179,14 +188,13 @@ st.markdown(
         border: 1.5px solid var(--border) !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
-        font-size: 0.88rem !important;
-        padding: 0.42rem 0.95rem !important;
-        box-shadow: 0 2px 6px rgba(74, 50, 34, 0.05) !important;
-        transition: all 0.15s ease;
+        font-size: 0.84rem !important;
+        padding: 0.36rem 0.78rem !important;
+        box-shadow: 0 2px 5px rgba(59, 48, 40, 0.04) !important;
     }
     .stButton > button:hover {
         border-color: var(--brown) !important;
-        background-color: #FBF4E9 !important;
+        background-color: #FBF6F0 !important;
     }
     .stButton > button[kind="primary"],
     .stButton > button[kind="primary"] * {
@@ -199,14 +207,13 @@ st.markdown(
         border-color: var(--brown-dark) !important;
     }
 
-    /* Link button đồng bộ */
     [data-testid="stLinkButton"] > a {
-        background-color: var(--bg-soft) !important;
+        background-color: #EFE5D8 !important;
         color: var(--brown-dark) !important;
         border: 1.5px solid var(--border) !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
-        font-size: 0.86rem !important;
+        font-size: 0.84rem !important;
     }
     [data-testid="stLinkButton"] > a:hover {
         background-color: var(--brown) !important;
@@ -214,7 +221,6 @@ st.markdown(
         border-color: var(--brown) !important;
     }
 
-    /* Ô nhập & select */
     [data-baseweb="input"] > div, [data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
         border-color: var(--border) !important;
@@ -222,11 +228,11 @@ st.markdown(
         color: var(--ink) !important;
     }
 
-    /* Expander gọn nhẹ */
     [data-testid="stExpander"] {
-        background-color: var(--bg-card) !important;
+        background-color: var(--cream-card) !important;
         border: 1.5px solid var(--border) !important;
         border-radius: 16px !important;
+        margin-top: 10px;
     }
     </style>
     """,
@@ -234,7 +240,7 @@ st.markdown(
 )
 
 # ==========================================
-# DỮ LIỆU MÓN ĂN (GỘP BASE + EXTRA)
+# DỮ LIỆU MÓN ĂN
 # ==========================================
 BASE_DISHES = [
     {"name": "Mì Cay Hàn Quốc", "group": "Món nước", "price": "40k - 65k", "region": "Quốc tế / Phổ biến", "desc": "Cay nồng nhiều cấp độ, dễ tìm quán quanh bạn hoặc đặt ship nhanh."},
@@ -248,26 +254,22 @@ BASE_DISHES = [
 ]
 
 EXTRA_DISHES = [
-    # --- Thanh đạm / Dễ ăn ---
     {"name": "Phở gà ta", "group": "Món nước", "price": "35k - 55k", "region": "Miền Bắc", "desc": "Nước dùng thanh đạm, ít dầu mỡ, mềm dễ ăn"},
     {"name": "Cháo sườn sụn", "group": "Món nước", "price": "25k - 40k", "region": "Miền Bắc", "desc": "Cháo mềm thanh đạm, hợp trẻ em và người lớn tuổi"},
     {"name": "Miến gà nấm hương", "group": "Món nước", "price": "35k - 50k", "region": "Miền Bắc", "desc": "Thanh đạm, nhẹ bụng, không dầu mỡ"},
     {"name": "Súp gà ngô non", "group": "Món nước", "price": "25k - 40k", "region": "Phổ biến", "desc": "Súp ấm nóng, thanh đạm, dễ tiêu hóa"},
     {"name": "Hủ tiếu Nam Vang", "group": "Món nước", "price": "40k - 60k", "region": "Miền Nam", "desc": "Nước dùng ngọt thanh, có thịt băm, tôm và trứng cút"},
     {"name": "Bún mọc dọc mùng", "group": "Món nước", "price": "35k - 50k", "region": "Miền Bắc", "desc": "Vị thanh mát, dễ ăn sáng hoặc trưa"},
-    # --- Cay / Đậm đà / Lẩu & nướng ---
     {"name": "Bún bò Huế", "group": "Món nước", "price": "40k - 65k", "region": "Miền Trung", "desc": "Nước dùng đậm đà, sa tế cay nồng, chả cua và thịt bò"},
     {"name": "Lẩu Thái chua cay", "group": "Lẩu & nướng", "price": "150k - 250k", "region": "Quốc tế", "desc": "Vị chua cay đậm đà, hợp ăn nhóm đông"},
     {"name": "Cánh gà sốt cay", "group": "Món mặn", "price": "50k - 80k", "region": "Quốc tế", "desc": "Đậm đà cay ngọt, hợp sinh viên và người trẻ"},
     {"name": "Bún đậu mắm tôm", "group": "Cuốn & khô", "price": "40k - 65k", "region": "Miền Bắc", "desc": "Đậm đà, có đậu rán, chả cốm, thịt luộc"},
     {"name": "Bò nướng lá lốt", "group": "Lẩu & nướng", "price": "55k - 90k", "region": "Miền Nam", "desc": "Thịt bò băm nướng thơm mùi lá lốt, ăn kèm bún và rau sống"},
-    # --- Món chay ---
     {"name": "Cơm chay thập cẩm", "group": "Món chay", "price": "30k - 50k", "region": "Phổ biến", "desc": "Đậu hũ sốt cà, nấm kho, rau củ luộc thanh đạm"},
     {"name": "Phở chay nấm", "group": "Món chay", "price": "35k - 50k", "region": "Phổ biến", "desc": "Nước dùng rau củ ngọt thanh, nấm đông cô và đậu hũ"},
     {"name": "Bún riêu chay", "group": "Món chay", "price": "30k - 45k", "region": "Phổ biến", "desc": "Chua thanh dịu nhẹ, đậu hũ chiên và nấm"},
     {"name": "Đậu hũ non sốt nấm", "group": "Món chay", "price": "40k - 65k", "region": "Phổ biến", "desc": "Món chay mềm, thanh đạm, không thịt"},
     {"name": "Gỏi cuốn chay", "group": "Món chay", "price": "25k - 40k", "region": "Miền Nam", "desc": "Rau sống, bún, đậu hũ, nấm, chấm tương"},
-    # --- Eat Clean / Giàu đạm ---
     {"name": "Salad ức gà nướng", "group": "Cuốn & khô", "price": "45k - 70k", "region": "Phổ biến", "desc": "Eat clean, giàu đạm, ít tinh bột, rau xanh tươi"},
     {"name": "Gỏi cuốn tôm thịt", "group": "Cuốn & khô", "price": "30k - 50k", "region": "Miền Nam", "desc": "Cuốn thanh đạm, ít dầu mỡ, có tôm và thịt luộc"},
     {"name": "Cá hồi áp chảo măng tây", "group": "Món mặn", "price": "110k - 180k", "region": "Quốc tế", "desc": "Eat clean, giàu đạm, cá tươi không dầu mỡ thừa"},
@@ -277,7 +279,6 @@ EXTRA_DISHES = [
     {"name": "Bò bít tết sốt tiêu đen", "group": "Món mặn", "price": "90k - 150k", "region": "Quốc tế", "desc": "Giàu đạm từ thịt bò, ăn kèm khoai và salad"},
     {"name": "Cơm gà nướng mật ong", "group": "Cơm", "price": "40k - 60k", "region": "Phổ biến", "desc": "Giàu đạm, vị ngọt mặn đậm đà"},
     {"name": "Trứng cuộn thịt băm", "group": "Món mặn", "price": "30k - 45k", "region": "Phổ biến", "desc": "Giàu đạm, dễ ăn, hợp bữa sáng hoặc trưa"},
-    # --- Tráng miệng / Ăn vặt ---
     {"name": "Gà rán giòn", "group": "Món mặn", "price": "40k - 75k", "region": "Phổ biến", "desc": "Giòn rụm, hợp trẻ em, học sinh và sinh viên"},
     {"name": "Mì Ý sốt bò bằm", "group": "Món mặn", "price": "45k - 75k", "region": "Quốc tế", "desc": "Vị cà chua ngọt nhẹ, hợp trẻ em và người trẻ"},
     {"name": "Pizza phô mai", "group": "Lẩu & nướng", "price": "80k - 160k", "region": "Quốc tế", "desc": "Béo ngậy phô mai sữa, hợp ăn nhóm"},
@@ -311,12 +312,20 @@ def parse_min_price(price_str: str) -> int:
 
 
 # ==========================================
-# BANNER TRÊN CÙNG (CÓ VIỀN REN LƯỢN SÓNG)
+# THANH TRÊN: NÚT THỰC ĐƠN GÓC PHẢI
+# ==========================================
+_, col_top_menu = st.columns([6, 1.3])
+with col_top_menu:
+    if st.button("📖 Thực đơn", type="primary", use_container_width=True, key="top_menu_btn"):
+        st.session_state["show_menu"] = not st.session_state["show_menu"]
+
+# ==========================================
+# BANNER CHÍNH + VIỀN REN LƯỢN SÓNG
 # ==========================================
 st.markdown(
     """
     <div class="lace-top"></div>
-    <div class="hero-banner">
+    <div class="hero-wrap">
         <div class="hero-eyebrow">🍲 THỰC ĐƠN MÓN VIỆT</div>
         <div class="hero-title">Hôm nay ăn gì?</div>
         <p class="hero-sub">Phở nóng, bánh mì giòn, cơm tấm đậm đà... Quay một cái để chọn nhanh món cho hôm nay, rồi xem cách nấu hoặc đặt ngay khi đói.</p>
@@ -327,57 +336,52 @@ st.markdown(
 )
 
 # ==========================================
-# THANH NÚT NHÓM MÓN (QUAY TRONG NHÓM MÓN)
+# THANH NHÓM MÓN (7 NÚT HÀNG 1 + 1 NÚT GIỮA)
 # ==========================================
 st.markdown(
-    "<div style='text-align:center; font-size:0.86rem; font-weight:600; color:#7A695A; margin:14px 0 8px 0;'>🎲 Quay trong nhóm món:</div>",
+    "<div style='text-align:center; font-size:0.86rem; font-weight:600; color:#8C7A6B; margin:14px 0 8px 0;'>🎲 Quay trong nhóm món:</div>",
     unsafe_allow_html=True,
 )
 
-cols_row1 = st.columns(7)
+row1 = st.columns(7)
 for i, grp in enumerate(ALL_GROUPS[:7]):
-    with cols_row1[i]:
-        btn_type = "primary" if st.session_state["selected_group"] == grp else "secondary"
-        if st.button(grp, key=f"grp_{grp}", type=btn_type, use_container_width=True):
+    with row1[i]:
+        btype = "primary" if st.session_state["selected_group"] == grp else "secondary"
+        if st.button(grp, key=f"grp_{grp}", type=btype, use_container_width=True):
             st.session_state["selected_group"] = grp
             st.rerun()
 
-_, col_tm, _ = st.columns([3, 2, 3])
-with col_tm:
+_, mid_col, _ = st.columns([3, 2, 3])
+with mid_col:
     grp_tm = ALL_GROUPS[7]
-    btn_type = "primary" if st.session_state["selected_group"] == grp_tm else "secondary"
-    if st.button(grp_tm, key=f"grp_{grp_tm}", type=btn_type, use_container_width=True):
+    btype = "primary" if st.session_state["selected_group"] == grp_tm else "secondary"
+    if st.button(grp_tm, key=f"grp_{grp_tm}", type=btype, use_container_width=True):
         st.session_state["selected_group"] = grp_tm
         st.rerun()
 
 # ==========================================
-# BỘ LỌC CÁ NHÂN HÓA & TÌM KIẾM
+# BỘ LỌC CÁ NHÂN HÓA (GỌN TRONG EXPANDER)
 # ==========================================
-with st.expander("🎯 Cá nhân hóa & tìm kiếm nâng cao (Sở thích, độ tuổi, dị ứng, ngân sách)", expanded=False):
-    search_query = st.text_input(
-        "Tìm món theo tên:",
-        placeholder="Gõ tên món bạn thèm... (VD: bún bò, phở, lẩu, gà rán...)",
-    )
-    col_p1, col_p2 = st.columns(2)
-    with col_p1:
+with st.expander("🎯 Cá nhân hóa & tìm kiếm (Khẩu vị, độ tuổi, chế độ ăn, dị ứng, ngân sách)", expanded=False):
+    search_query = st.text_input("Tìm món:", placeholder="Gõ tên món bạn thèm...")
+    p1, p2 = st.columns(2)
+    with p1:
         st.markdown("**1. Sở thích khẩu vị**")
         pref_cay = st.checkbox("Thích ăn cay 🌶️")
         pref_ngot = st.checkbox("Thích vị ngọt / béo")
         pref_thanh = st.checkbox("Thích thanh đạm / ít dầu mỡ")
         pref_man = st.checkbox("Thích đậm đà / chua cay")
-
         st.markdown("**2. Độ tuổi**")
         age_group = st.radio(
             "Chọn độ tuổi:",
             ["Tất cả", "Trẻ em / Học sinh", "Sinh viên / Người trẻ", "Người đi làm", "Người lớn tuổi"],
             label_visibility="collapsed",
         )
-    with col_p2:
+    with p2:
         st.markdown("**3. Chế độ ăn**")
         diet_chay = st.checkbox("Ăn chay / Thuần chay 🥬")
         diet_eatclean = st.checkbox("Eat Clean / Ít tinh bột")
         diet_gym = st.checkbox("Giàu đạm (Tập gym)")
-
         st.markdown("**4. Món cần tránh (Dị ứng)**")
         allergy_haisan = st.checkbox("Dị ứng hải sản (tôm, cua, mực...)")
         allergy_lac = st.checkbox("Dị ứng đậu phộng / hạt")
@@ -396,23 +400,15 @@ with st.expander("🎯 Cá nhân hóa & tìm kiếm nâng cao (Sở thích, đ�
 def loc_mon_theo_nhu_cau(danh_sach_mon):
     ket_qua = []
     grp = st.session_state["selected_group"]
-
     for mon in danh_sach_mon:
         if grp != "Tất cả" and mon.get("group") != grp:
             continue
-
-        ten = str(mon.get("name", "")).lower()
-        mo_ta = str(mon.get("desc", "")).lower()
-        loai = str(mon.get("group", "")).lower()
-        text = f"{ten} {mo_ta} {loai}"
-
+        text = f"{mon.get('name', '')} {mon.get('desc', '')} {mon.get('group', '')}".lower()
         if search_query and search_query.strip().lower() not in text:
             continue
-
         gia_so = parse_min_price(mon.get("price", "0"))
         if gia_so > 0 and gia_so > max_budget:
             continue
-
         if allergy_haisan and any(k in text for k in ["hải sản", "tôm", "cua", "mực", "ngao", "sò", "cá", "ốc"]):
             continue
         if allergy_lac and any(k in text for k in ["lạc", "đậu phộng", "mè", "hạt điều"]):
@@ -423,7 +419,6 @@ def loc_mon_theo_nhu_cau(danh_sach_mon):
             continue
         if allergy_bo and any(k in text for k in ["bò", "heo", "lợn", "sườn", "thịt"]):
             continue
-
         if diet_chay and not any(k in text for k in ["chay", "nấm", "đậu", "rau", "salad", "chè", "xôi"]):
             continue
         if diet_eatclean and not any(k in text for k in ["salad", "gỏi", "hấp", "luộc", "ức gà", "cuốn", "cá", "healthy"]):
@@ -440,7 +435,6 @@ def loc_mon_theo_nhu_cau(danh_sach_mon):
             diem += 2
         if pref_man and any(k in text for k in ["kho", "nướng", "bún đậu", "cơm tấm", "chua cay", "lẩu"]):
             diem += 2
-
         if age_group == "Trẻ em / Học sinh" and any(k in text for k in ["gà rán", "mì ý", "pizza", "trà sữa", "bánh"]):
             diem += 2
         elif age_group == "Sinh viên / Người trẻ" and gia_so <= 60000:
@@ -454,10 +448,10 @@ def loc_mon_theo_nhu_cau(danh_sach_mon):
     return [mon for _, mon in ket_qua]
 
 
-# Nút Quay món chính
-_, col_spin, _ = st.columns([2, 2, 2])
-with col_spin:
-    if st.button("🎲 Quay món!", type="primary", use_container_width=True):
+# Nút Quay món! chính
+_, spin_col, _ = st.columns([2.2, 1.8, 2.2])
+with spin_col:
+    if st.button("🎲 Quay món!", type="primary", use_container_width=True, key="main_spin"):
         pool = loc_mon_theo_nhu_cau(ALL_DISHES)
         if pool:
             st.session_state["current_dish"] = random.choice(pool)
@@ -466,7 +460,7 @@ with col_spin:
             st.warning("Chưa có món khớp bộ lọc. Hãy thử bỏ bớt ô tick hoặc tăng ngân sách nhé!")
 
 # ==========================================
-# HỘP HIỂN THỊ GỢI Ý HÔM NAY
+# HỘP GỢI Ý HÔM NAY
 # ==========================================
 dish = st.session_state["current_dish"]
 if dish is None:
@@ -490,25 +484,28 @@ else:
                 <span class="pill-tag">🍽️ {dish["group"]}</span>
                 <span class="pill-tag">💰 {dish["price"]}</span>
             </div>
-            <p style="color:#6B5B4B !important; margin:10px 0 0 0; font-size:0.95rem;">{dish["desc"]}</p>
+            <p style="color:#6B5B4B !important; margin:10px 0 0 0; font-size:0.94rem;">{dish["desc"]}</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
 # ==========================================
-# KHU VỰC CHỌN ĐỊA ĐIỂM (KHU VỰC CỦA BẠN)
+# HÀNG 4 NÚT HÀNH ĐỘNG
 # ==========================================
-_, col_loc_lbl, col_loc_sel, col_gps, _ = st.columns([1.2, 1.4, 2.2, 1.2, 1.2])
-with col_loc_lbl:
-    st.markdown("<div style='padding-top:8px; font-weight:600; font-size:0.88rem; color:#7A695A;'>📍 Khu vực của bạn:</div>", unsafe_allow_html=True)
-with col_loc_sel:
+dish_name = dish["name"] if dish else "món ngon"
+# Khu vực mặc định (cho link map bên dưới)
+_, lbl_c, sel_c, gps_c, _ = st.columns([1, 1.4, 2.4, 1.1, 1])
+with lbl_c:
+    st.markdown("<div style='padding-top:7px; font-size:0.86rem; font-weight:600; color:#8C7A6B;'>📍 Khu vực của bạn:</div>", unsafe_allow_html=True)
+with sel_c:
     location_choice = st.selectbox(
         "Khu vực",
         ["Hà Nội (Cầu Giấy)", "Hà Nội (Phú Diễn)", "TP. Hồ Chí Minh", "Đà Nẵng", "Huế", "Ninh Bình", "Vĩnh Phúc", "Khác (tự nhập)"],
+        index=0,
         label_visibility="collapsed",
     )
-with col_gps:
+with gps_c:
     if st.button("🛰️ GPS", use_container_width=True):
         if get_geolocation is None:
             st.toast("Chưa cài streamlit-js-eval")
@@ -519,15 +516,11 @@ with col_gps:
                 st.toast(f"Đã lấy GPS: {st.session_state['gps_coords']}")
 
 if location_choice == "Khác (tự nhập)":
-    custom_loc = st.text_input("Nhập quận/huyện/tỉnh:", placeholder="VD: Đà Lạt, Hải Phòng...")
+    custom_loc = st.text_input("Nhập địa điểm:", placeholder="VD: Đà Lạt, Hải Phòng...")
     active_location = custom_loc.strip() or "Hà Nội"
 else:
     active_location = st.session_state.get("gps_coords", location_choice)
 
-# ==========================================
-# HÀNG 4 NÚT HÀNH ĐỘNG (CÁCH NẤU / SHOPEEFOOD / MAP / LƯU MÓN)
-# ==========================================
-dish_name = dish["name"] if dish else "món ngon"
 map_url = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{dish_name} quán gần {active_location}")
 shopee_url = "https://shopeefood.vn/search?q=" + urllib.parse.quote(dish_name)
 
@@ -547,7 +540,7 @@ with a4:
 
 if st.session_state["show_recipe"] and dish:
     recipe_search = "https://www.google.com/search?q=" + urllib.parse.quote(f"cách nấu {dish['name']} ngon tại nhà")
-    st.info(f"**Gợi ý nấu nhanh `{dish['name']}`:** {dish['desc']}.")
+    st.info(f"**Gợi ý nấu `{dish['name']}`:** {dish['desc']}.")
     st.link_button(f"Xem công thức chi tiết {dish['name']}", recipe_search)
 
 if st.session_state["saved_dishes"]:
@@ -556,16 +549,16 @@ if st.session_state["saved_dishes"]:
 # ==========================================
 # NÚT XEM TẤT CẢ MÓN (THỰC ĐƠN)
 # ==========================================
-_, col_all, _ = st.columns([2, 2.4, 2])
-with col_all:
-    if st.button(f"📋 Xem tất cả món ({len(ALL_DISHES)} món)", type="primary", use_container_width=True):
+_, all_col, _ = st.columns([1.8, 2.4, 1.8])
+with all_col:
+    if st.button(f"📋 Xem tất cả món (thực đơn)", type="primary", use_container_width=True, key="bottom_menu_btn"):
         st.session_state["show_menu"] = not st.session_state["show_menu"]
 
 if st.session_state["show_menu"]:
     filtered_all = loc_mon_theo_nhu_cau(ALL_DISHES)
     st.write(f"Hiển thị **{len(filtered_all)}** món phù hợp:")
     for item in filtered_all:
-        c_name, c_price, c_btn = st.columns([3, 1.2, 1.2])
+        c_name, c_price, c_btn = st.columns([3.2, 1.2, 1])
         with c_name:
             st.markdown(f"**{item['name']}** — *{item['group']} · {item['region']}*")
         with c_price:
