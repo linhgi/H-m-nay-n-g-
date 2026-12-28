@@ -32,213 +32,36 @@ for k, v in {
 # CSS GIAO DIỆN ĐÚNG MẪU KEM CHẤM BI & NÂU ẤM
 # ==========================================
 st.markdown(
-    """
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    <style>
-    :root {
-        --cream-bg: #F6EFE6;
-        --cream-card: #FFFDF9;
-        --cream-box: #F5ECE1;
-        --brown: #9E7E5F;
-        --brown-dark: #7E6044;
-        --ink: #3B3028;
-        --muted: #8C7A6B;
-        --border: #E5D7C6;
-    }
-
-    html, body, .stApp, [data-testid="stAppViewContainer"] {
-        background-color: var(--cream-bg) !important;
-        background-image: radial-gradient(#E6D7C5 1.3px, transparent 1.3px) !important;
-        background-size: 20px 20px !important;
-        color: var(--ink) !important;
-        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        -webkit-font-smoothing: antialiased;
-    }
-
-    /* Chống Dark Mode điện thoại làm xám chữ */
-    .stApp p, .stApp span, .stApp label, .stApp li,
-    [data-testid="stWidgetLabel"] p,
-    [data-testid="stMarkdownContainer"] p {
-        color: var(--ink) !important;
-        opacity: 1 !important;
-    }
-
-    .block-container {
-        max-width: 900px !important;
-        padding-top: 1.2rem !important;
-        padding-bottom: 2.5rem !important;
-    }
-
-    /* Khung trắng chứa toàn bộ app giống mẫu */
-    .outer-panel {
-        background: var(--cream-card);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 18px 22px 24px 22px;
-        box-shadow: 0 8px 24px rgba(59, 48, 40, 0.06);
-        margin-top: -10px;
-    }
-
-    /* Viền ren lượn sóng trên & dưới banner */
-    .lace-top, .lace-bottom {
-        height: 15px;
-        width: 100%;
-        background-repeat: repeat-x;
-        background-size: 26px 15px;
-    }
-    .lace-top {
-        background-image: radial-gradient(circle at 13px 15px, transparent 9.5px, #FFFFFF 10px);
-        border-top-left-radius: 18px;
-        border-top-right-radius: 18px;
-        margin-bottom: -1px;
-    }
-    .lace-bottom {
-        background-image: radial-gradient(circle at 13px 0px, transparent 9.5px, #FFFFFF 10px);
-        border-bottom-left-radius: 18px;
-        border-bottom-right-radius: 18px;
-        margin-top: -1px;
-    }
-
-    /* Banner chính */
-    .hero-wrap {
-        position: relative;
-        background:
-            linear-gradient(110deg, rgba(43, 30, 20, 0.80) 0%, rgba(69, 49, 34, 0.56) 55%, rgba(43, 30, 20, 0.72) 100%),
-            radial-gradient(circle at 72% 45%, #D9A77A 0%, #8C6242 48%, #473121 100%);
-        padding: 44px 36px 56px 36px;
-        box-shadow: 0 10px 26px rgba(59, 48, 40, 0.14);
-        margin-bottom: 0;
-    }
-    .hero-wrap, .hero-wrap * {
-        color: #FFFFFF !important;
-    }
-    .hero-eyebrow {
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 1.6px;
-        text-transform: uppercase;
-        opacity: 0.9 !important;
-        margin-bottom: 6px;
-    }
-    .hero-title {
-        font-family: 'Dancing Script', cursive !important;
-        font-size: clamp(2.8rem, 6vw, 4.2rem);
-        font-weight: 700;
-        line-height: 1.08;
-        margin: 0 0 10px 0;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-    .hero-sub {
-        font-size: 0.96rem;
-        max-width: 430px;
-        line-height: 1.55;
-        margin: 0;
-        opacity: 0.95 !important;
-    }
-
-    /* Đẩy nút Quay món! trắng lên nằm trong banner giống ảnh */
-    div[data-testid="stButton"]:has(button[kind="secondary"].spin-marker),
-    .spin-anchor + div[data-testid="stVerticalBlock"] {
-        position: relative;
-    }
-
-    /* Hộp gợi ý món ở giữa */
-    .suggest-box {
-        background-color: var(--cream-box);
-        border: 1.5px solid var(--border);
-        border-radius: 16px;
-        padding: 30px 22px;
-        text-align: center;
-        margin: 14px 0 16px 0;
-    }
-    .suggest-label {
-        font-size: 0.84rem;
-        color: var(--muted) !important;
-        font-weight: 600;
-        margin-bottom: 4px;
-    }
-    .suggest-empty {
-        font-style: italic;
-        font-size: 1.02rem;
-        color: var(--muted) !important;
-        margin: 4px 0 0 0;
-    }
-    .suggest-dish {
-        font-size: 1.65rem;
-        font-weight: 700;
-        color: var(--brown-dark) !important;
-        margin: 6px 0 8px 0;
-    }
-    .pill-tag {
-        display: inline-block;
-        background: #FFFFFF;
-        border: 1px solid var(--border);
-        color: var(--brown-dark) !important;
-        border-radius: 999px;
-        padding: 3px 12px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin: 2px 4px;
-    }
-
-    /* Nút bấm dạng viên thuốc */
-    .stButton > button {
-        background-color: #FFFFFF !important;
-        color: var(--ink) !important;
-        border: 1.5px solid var(--border) !important;
-        border-radius: 999px !important;
-        font-weight: 700 !important;
-        font-size: 0.84rem !important;
-        padding: 0.36rem 0.78rem !important;
-        box-shadow: 0 2px 5px rgba(59, 48, 40, 0.04) !important;
-    }
-    .stButton > button:hover {
-        border-color: var(--brown) !important;
-        background-color: #FBF6F0 !important;
-    }
-    .stButton > button[kind="primary"],
-    .stButton > button[kind="primary"] * {
-        background-color: var(--brown) !important;
-        border-color: var(--brown) !important;
-        color: #FFFFFF !important;
-    }
-    .stButton > button[kind="primary"]:hover {
-        background-color: var(--brown-dark) !important;
-        border-color: var(--brown-dark) !important;
-    }
-
-    [data-testid="stLinkButton"] > a {
-        background-color: #EFE5D8 !important;
-        color: var(--brown-dark) !important;
-        border: 1.5px solid var(--border) !important;
-        border-radius: 999px !important;
-        font-weight: 700 !important;
-        font-size: 0.84rem !important;
-    }
-    [data-testid="stLinkButton"] > a:hover {
-        background-color: var(--brown) !important;
-        color: #FFFFFF !important;
-        border-color: var(--brown) !important;
-    }
-
-    [data-baseweb="input"] > div, [data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        border-color: var(--border) !important;
-        border-radius: 999px !important;
-        color: var(--ink) !important;
-    }
-
-    [data-testid="stExpander"] {
-        background-color: var(--cream-card) !important;
-        border: 1.5px solid var(--border) !important;
-        border-radius: 16px !important;
-        margin-top: 10px;
-    }
-    </style>
-    """,
+    '<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">'
+    '<style>'
+    ':root { --cream-bg: #F6EFE6; --cream-card: #FFFDF9; --cream-box: #F5ECE1; --brown: #9E7E5F; --brown-dark: #7E6044; --ink: #3B3028; --muted: #8C7A6B; --border: #E5D7C6; }'
+    'html, body, .stApp, [data-testid="stAppViewContainer"] { background-color: var(--cream-bg) !important; background-image: radial-gradient(#E6D7C5 1.3px, transparent 1.3px) !important; background-size: 20px 20px !important; color: var(--ink) !important; font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif !important; -webkit-font-smoothing: antialiased; }'
+    '.stApp p, .stApp span, .stApp label, .stApp li, [data-testid="stWidgetLabel"] p, [data-testid="stMarkdownContainer"] p { color: var(--ink) !important; opacity: 1 !important; }'
+    '.block-container { max-width: 900px !important; padding-top: 1.2rem !important; padding-bottom: 2.5rem !important; }'
+    '.lace-top, .lace-bottom { height: 15px; width: 100%; background-repeat: repeat-x; background-size: 26px 15px; }'
+    '.lace-top { background-image: radial-gradient(circle at 13px 15px, transparent 9.5px, #FFFFFF 10px); border-top-left-radius: 18px; border-top-right-radius: 18px; margin-bottom: -1px; }'
+    '.lace-bottom { background-image: radial-gradient(circle at 13px 0px, transparent 9.5px, #FFFFFF 10px); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; margin-top: -1px; }'
+    '.hero-wrap { position: relative; background: linear-gradient(110deg, rgba(43, 30, 20, 0.80) 0%, rgba(69, 49, 34, 0.56) 55%, rgba(43, 30, 20, 0.72) 100%), radial-gradient(circle at 72% 45%, #D9A77A 0%, #8C6242 48%, #473121 100%); padding: 44px 36px 56px 36px; box-shadow: 0 10px 26px rgba(59, 48, 40, 0.14); margin-bottom: 0; }'
+    '.hero-wrap, .hero-wrap * { color: #FFFFFF !important; }'
+    '.hero-eyebrow { font-size: 0.76rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.9 !important; margin-bottom: 6px; }'
+    '.hero-title { font-family: "Dancing Script", cursive !important; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.08; margin: 0 0 10px 0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }'
+    '.hero-sub { font-size: 0.96rem; max-width: 430px; line-height: 1.55; margin: 0; opacity: 0.95 !important; }'
+    '.suggest-box { background-color: var(--cream-box); border: 1.5px solid var(--border); border-radius: 16px; padding: 30px 22px; text-align: center; margin: 14px 0 16px 0; }'
+    '.suggest-label { font-size: 0.84rem; color: var(--muted) !important; font-weight: 600; margin-bottom: 4px; }'
+    '.suggest-empty { font-style: italic; font-size: 1.02rem; color: var(--muted) !important; margin: 4px 0 0 0; }'
+    '.suggest-dish { font-size: 1.65rem; font-weight: 700; color: var(--brown-dark) !important; margin: 6px 0 8px 0; }'
+    '.pill-tag { display: inline-block; background: #FFFFFF; border: 1px solid var(--border); color: var(--brown-dark) !important; border-radius: 999px; padding: 3px 12px; font-size: 0.8rem; font-weight: 600; margin: 2px 4px; }'
+    '.stButton > button { background-color: #FFFFFF !important; color: var(--ink) !important; border: 1.5px solid var(--border) !important; border-radius: 999px !important; font-weight: 700 !important; font-size: 0.84rem !important; padding: 0.36rem 0.78rem !important; box-shadow: 0 2px 5px rgba(59, 48, 40, 0.04) !important; }'
+    '.stButton > button:hover { border-color: var(--brown) !important; background-color: #FBF6F0 !important; }'
+    '.stButton > button[kind="primary"], .stButton > button[kind="primary"] * { background-color: var(--brown) !important; border-color: var(--brown) !important; color: #FFFFFF !important; }'
+    '.stButton > button[kind="primary"]:hover { background-color: var(--brown-dark) !important; border-color: var(--brown-dark) !important; }'
+    '[data-testid="stLinkButton"] > a { background-color: #EFE5D8 !important; color: var(--brown-dark) !important; border: 1.5px solid var(--border) !important; border-radius: 999px !important; font-weight: 700 !important; font-size: 0.84rem !important; }'
+    '[data-testid="stLinkButton"] > a:hover { background-color: var(--brown) !important; color: #FFFFFF !important; border-color: var(--brown) !important; }'
+    '[data-baseweb="input"] > div, [data-baseweb="select"] > div { background-color: #FFFFFF !important; border-color: var(--border) !important; border-radius: 999px !important; color: var(--ink) !important; }'
+    '[data-testid="stExpander"] { background-color: var(--cream-card) !important; border: 1.5px solid var(--border) !important; border-radius: 16px !important; margin-top: 10px; }'
+    '</style>',
     unsafe_allow_html=True,
 )
-
 # ==========================================
 # DỮ LIỆU MÓN ĂN
 # ==========================================
