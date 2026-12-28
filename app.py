@@ -111,24 +111,38 @@ def loc_mon_theo_nhu_cau(danh_sach_mon, dia_diem=""):
     return [mon for _, mon in ket_qua]
 
 if st.button("✨ Gợi ý món & quán gần nhất theo nhu cầu", use_container_width=True):
-    # Đổi 'DISHES' thành đúng tên biến chứa danh sách món của bạn
-    vi_tri = location_input.strip() if "location_input" in globals() and location_input else "gần đây"
-    ds_phu_hop = loc_mon_theo_nhu_cau(DISHES, vi_tri)
+    # Tự dò tên biến danh sách món phổ biến trong app
+    ds_mon_goc = None
+    for ten_bien in ["DISHES", "dishes", "MENU", "menu", "FOODS", "foods", "MON_AN", "mon_an"]:
+        if ten_bien in globals() and isinstance(globals()[ten_bien], (list, tuple)):
+            ds_mon_goc = globals()[ten_bien]
+            break
 
-    if not ds_phu_hop:
-        st.warning("Chưa tìm thấy món khớp hoàn toàn với tất cả điều kiện bạn tick. Hãy thử bỏ bớt vài ô hoặc tăng ngân sách nhé!")
+    # Tự dò biến địa điểm nếu có
+    vi_tri = "gần đây"
+    for ten_loc in ["location_input", "dia_diem", "location", "user_location"]:
+        if ten_loc in globals() and isinstance(globals()[ten_loc], str) and globals()[ten_loc].strip():
+            vi_tri = globals()[ten_loc].strip()
+            break
+
+    if not ds_mon_goc:
+        st.error("Chưa tìm thấy biến danh sách món trong app. Bạn kiểm tra lại tên biến ở đầu file `app.py` nhé.")
     else:
-        st.success(f"Tìm thấy {len(ds_phu_hop)} món phù hợp! Dưới đây là 3 gợi ý sát nhu cầu nhất:")
-        for mon in ds_phu_hop[:3]:
-            ten_mon = mon.get("name", mon.get("ten", "Món ngon"))
-            gia_mon = mon.get("price", mon.get("gia", "Đang cập nhật"))
-            
-            # Tạo link Google Maps tự tìm quán gần nhất theo tên món + vị trí
-            tu_khoa_map = urllib.parse.quote(f"{ten_mon} quán gần {vi_tri}")
-            map_url = f"https://www.google.com/maps/search/?api=1&query={tu_khoa_map}"
+        ds_phu_hop = loc_mon_theo_nhu_cau(ds_mon_goc, vi_tri)
 
-            st.markdown(f"**🍜 {ten_mon}** — 💰 *{gia_mon}*")
-            st.link_button(f"📍 Tìm quán {ten_mon} gần nhất", map_url)
+        if not ds_phu_hop:
+            st.warning("Chưa tìm thấy món khớp hoàn toàn với tất cả điều kiện bạn tick. Hãy thử bỏ bớt vài ô hoặc tăng ngân sách nhé!")
+        else:
+            st.success(f"Tìm thấy {len(ds_phu_hop)} món phù hợp! Dưới đây là 3 gợi ý sát nhu cầu nhất:")
+            for mon in ds_phu_hop[:3]:
+                ten_mon = mon.get("name", mon.get("ten", "Món ngon"))
+                gia_mon = mon.get("price", mon.get("gia", "Đang cập nhật"))
+
+                tu_khoa_map = urllib.parse.quote(f"{ten_mon} quán gần {vi_tri}")
+                map_url = f"https://www.google.com/maps/search/?api=1&query={tu_khoa_map}"
+
+                st.markdown(f"**🍜 {ten_mon}** — 💰 *{gia_mon}*")
+                st.link_button(f"📍 Tìm quán {ten_mon} gần nhất", map_url)
 from streamlit_js_eval import get_geolocation
 
 st.set_page_config(
