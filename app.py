@@ -1,6 +1,134 @@
 import random
 import urllib.parse
 import streamlit as st
+with st.expander("🎯 Cá nhân hóa theo sở thích & sức khỏe (Tick chọn)", expanded=False):
+    col_p1, col_p2 = st.columns(2)
+
+    with col_p1:
+        st.markdown("**1. Sở thích khẩu vị**")
+        pref_cay = st.checkbox("Thích ăn cay 🌶️")
+        pref_ngot = st.checkbox("Thích vị ngọt / béo")
+        pref_thanh = st.checkbox("Thích thanh đạm / ít dầu mỡ")
+        pref_man = st.checkbox("Thích đậm đà / chua cay")
+
+        st.markdown("**2. Độ tuổi**")
+        age_group = st.radio(
+            "Chọn độ tuổi:",
+            ["Tất cả", "Trẻ em / Học sinh", "Sinh viên / Người trẻ", "Người đi làm", "Người lớn tuổi"],
+            horizontal=False,
+            label_visibility="collapsed"
+        )
+
+    with col_p2:
+        st.markdown("**3. Chế độ ăn**")
+        diet_chay = st.checkbox("Ăn chay / Thuần chay 🥬")
+        diet_eatclean = st.checkbox("Eat Clean / Ít tinh bột (Low-carb)")
+        diet_gym = st.checkbox("Giàu đạm (Tập gym)")
+
+        st.markdown("**4. Món cần tránh (Dị ứng)**")
+        allergy_haisan = st.checkbox("Dị ứng hải sản (tôm, cua, mực...)")
+        allergy_lac = st.checkbox("Dị ứng đậu phộng / hạt")
+        allergy_sua = st.checkbox("Không dung nạp sữa / phô mai")
+        allergy_trung = st.checkbox("Dị ứng trứng")
+        allergy_bo = st.checkbox("Không ăn thịt bò / heo")
+
+    st.markdown("**5. Ngân sách (số tiền dự kiến)**")
+    max_budget = st.select_slider(
+        "Chọn mức tiền tối đa cho 1 bữa:",
+        options=[30000, 50000, 80000, 120000, 200000, 500000],
+        value=80000,
+        format_func=lambda x: f"≤ {x:,}đ".replace(",", ".")
+    )
+
+# ==========================================
+# HÀM LỌC MÓN THEO CÁC Ô ĐÃ TICK
+# ==========================================
+def loc_mon_theo_nhu_cau(danh_sach_mon, dia_diem=""):
+    ket_qua = []
+
+    for mon in danh_sach_mon:
+        # Gộp thông tin món thành chữ thường để dễ kiểm tra từ khóa
+        ten = str(mon.get("name", mon.get("ten", ""))).lower()
+        mo_ta = str(mon.get("desc", mon.get("mo_ta", ""))).lower()
+        loai = str(mon.get("category", mon.get("loai", ""))).lower()
+        text = f"{ten} {mo_ta} {loai}"
+
+        # Lấy giá tối thiểu của món (từ chuỗi kiểu "40k - 65k")
+        gia_str = str(mon.get("price", mon.get("gia", "0"))).lower()
+        gia_so = 0
+        import re
+        so_tim_thay = re.findall(r"\d+", gia_str)
+        if so_tim_thay:
+            gia_dau = int(so_tim_thay[0])
+            gia_so = gia_dau * 1000 if gia_dau < 1000 else gia_dau
+
+        # 1. Lọc theo ngân sách
+        if gia_so > 0 and gia_so > max_budget:
+            continue
+
+        # 2. Lọc theo dị ứng (loại bỏ ngay nếu dính từ khóa)
+        if allergy_haisan and any(k in text for k in ["hải sản", "tôm", "cua", "mực", "ngao", "sò", "cá", "ốc"]):
+            continue
+        if allergy_lac and any(k in text for k in ["lạc", "đậu phộng", "mè", "hạt điều"]):
+            continue
+        if allergy_sua and any(k in text for k in ["sữa", "phô mai", "cheese", "kem", "bơ sữa", "trà sữa"]):
+            continue
+        if allergy_trung and "trứng" in text:
+            continue
+        if allergy_bo and any(k in text for k in ["bò", "heo", "lợn", "sườn", "thịt"]):
+            continue
+
+        # 3. Lọc theo chế độ ăn
+        if diet_chay and not any(k in text for k in ["chay", "nấm", "đậu", "rau", "salad", "chè", "xôi"]):
+            continue
+        if diet_eatclean and not any(k in text for k in ["salad", "gỏi", "hấp", "luộc", "ức gà", "cuốn", "cá", "healthy"]):
+            continue
+        if diet_gym and not any(k in text for k in ["gà", "bò", "trứng", "cá", "tôm", "nướng", "cơm"]):
+            continue
+
+        # 4. Chấm điểm ưu tiên theo khẩu vị & độ tuổi
+        diem = 0
+        if pref_cay and any(k in text for k in ["cay", "lẩu", "nướng", "mì cay", "bún bò", "chua cay"]):
+            diem += 2
+        if pref_ngot and any(k in text for k in ["ngọt", "chè", "trà sữa", "bánh", "xôi", "kem", "nướng mật ong"]):
+            diem += 2
+        if pref_thanh and any(k in text for k in ["phở", "cháo", "súp", "hấp", "luộc", "cuốn", "salad", "miến"]):
+            diem += 2
+        if pref_man and any(k in text for k in ["kho", "nướng", "bún đậu", "cơm tấm", "chua cay", "lẩu"]):
+            diem += 2
+
+        if age_group == "Trẻ em / Học sinh" and any(k in text for k in ["gà rán", "mì ý", "pizza", "xúc xích", "trà sữa", "bánh"]):
+            diem += 2
+        elif age_group == "Sinh viên / Người trẻ" and gia_so <= 60000:
+            diem += 1
+        elif age_group == "Người lớn tuổi" and any(k in text for k in ["cháo", "phở", "miến", "súp", "hấp", "chay"]):
+            diem += 2
+
+        ket_qua.append((diem, mon))
+
+    # Sắp xếp món hợp gu nhất lên đầu
+    ket_qua.sort(key=lambda x: x[0], reverse=True)
+    return [mon for _, mon in ket_qua]
+
+if st.button("✨ Gợi ý món & quán gần nhất theo nhu cầu", use_container_width=True):
+    # Đổi 'DISHES' thành đúng tên biến chứa danh sách món của bạn
+    vi_tri = location_input.strip() if "location_input" in globals() and location_input else "gần đây"
+    ds_phu_hop = loc_mon_theo_nhu_cau(DISHES, vi_tri)
+
+    if not ds_phu_hop:
+        st.warning("Chưa tìm thấy món khớp hoàn toàn với tất cả điều kiện bạn tick. Hãy thử bỏ bớt vài ô hoặc tăng ngân sách nhé!")
+    else:
+        st.success(f"Tìm thấy {len(ds_phu_hop)} món phù hợp! Dưới đây là 3 gợi ý sát nhu cầu nhất:")
+        for mon in ds_phu_hop[:3]:
+            ten_mon = mon.get("name", mon.get("ten", "Món ngon"))
+            gia_mon = mon.get("price", mon.get("gia", "Đang cập nhật"))
+            
+            # Tạo link Google Maps tự tìm quán gần nhất theo tên món + vị trí
+            tu_khoa_map = urllib.parse.quote(f"{ten_mon} quán gần {vi_tri}")
+            map_url = f"https://www.google.com/maps/search/?api=1&query={tu_khoa_map}"
+
+            st.markdown(f"**🍜 {ten_mon}** — 💰 *{gia_mon}*")
+            st.link_button(f"📍 Tìm quán {ten_mon} gần nhất", map_url)
 from streamlit_js_eval import get_geolocation
 
 st.set_page_config(
