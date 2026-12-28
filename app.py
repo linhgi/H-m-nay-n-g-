@@ -62,6 +62,21 @@ st.markdown(
     '</style>',
     unsafe_allow_html=True,
 )
+import base64
+from pathlib import Path
+
+banner_file = next(
+    (p for p in ["cat_cookies.jpg", "cat_cookies.png", "cat_cookies.jpeg", "cat_cookies.webp"] if Path(p).exists()),
+    None,
+)
+
+if banner_file:
+    mime = "image/png" if banner_file.endswith(".png") else "image/webp" if banner_file.endswith(".webp") else "image/jpeg"
+    b64_banner = base64.b64encode(Path(banner_file).read_bytes()).decode()
+    st.markdown(
+        f'<style>.hero-wrap {{ background: linear-gradient(110deg, rgba(43, 30, 20, 0.78) 0%, rgba(69, 49, 34, 0.48) 55%, rgba(43, 30, 20, 0.68) 100%), url("data:{mime};base64,{b64_banner}") center/cover no-repeat !important; }}</style>',
+        unsafe_allow_html=True,
+    )
 # ==========================================
 # DỮ LIỆU MÓN ĂN
 # ==========================================
