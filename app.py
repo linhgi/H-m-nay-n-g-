@@ -132,7 +132,77 @@ EXTRA_DISHES = [
     {"name": "Trà sữa trân châu", "group": "Tráng miệng", "price": "25k - 50k", "region": "Phổ biến", "desc": "Vị ngọt béo, có sữa, hợp giới trẻ"},
     {"name": "Chè bưởi cốt dừa", "group": "Tráng miệng", "price": "20k - 35k", "region": "Miền Nam", "desc": "Vị ngọt thanh, cùi bưởi giòn"},
 ]
+LOCAL_SPECIALTIES = {
+    "hà nội": [
+        {"name": "Phở Bò Tái Nạm", "group": "Món nước", "price": "40k - 65k", "region": "Hà Nội", "desc": "Đặc sản kinh kỳ với nước dùng ninh xương thơm quế hồi."},
+        {"name": "Bún Chả Hà Nội", "group": "Cuốn & khô", "price": "40k - 65k", "region": "Hà Nội", "desc": "Chả nướng than hoa ăn kèm bún rối, nước mắm chua ngọt."},
+        {"name": "Bún đậu mắm tôm", "group": "Cuốn & khô", "price": "40k - 65k", "region": "Hà Nội", "desc": "Đậu rán giòn, chả cốm, thịt chân giò luộc, mắm tôm sủi bọt."},
+        {"name": "Chả cá Lã Vọng", "group": "Món mặn", "price": "90k - 150k", "region": "Hà Nội", "desc": "Cá lăng ướp nghệ riềng nướng thơm, xào thì là hành lá."},
+    ],
+    "huế": [
+        {"name": "Bún bò Huế", "group": "Món nước", "price": "35k - 60k", "region": "Huế", "desc": "Đậm đà mắm ruốc, sả cây, sa tế cay nồng, chả cua."},
+        {"name": "Cơm hến Huế", "group": "Cơm", "price": "20k - 35k", "region": "Huế", "desc": "Hến xào thơm, tóp mỡ, đậu phộng rang, mắm ruốc cay nhẹ."},
+        {"name": "Bánh bèo - nậm - lọc", "group": "Cuốn & khô", "price": "25k - 45k", "region": "Huế", "desc": "Món ăn vặt trứ danh xứ Huế, chấm nước mắm ớt xanh."},
+        {"name": "Chè hẻm Huế", "group": "Tráng miệng", "price": "15k - 30k", "region": "Huế", "desc": "Đa dạng chè bột lọc heo quay, chè bắp, chè đậu ngự."},
+    ],
+    "đà nẵng": [
+        {"name": "Mì Quảng Gà", "group": "Món nước", "price": "35k - 55k", "region": "Đà Nẵng", "desc": "Sợi mì vàng nghệ, nước dùng sền sệt, bánh tráng mè nướng."},
+        {"name": "Bánh tráng cuốn thịt heo", "group": "Cuốn & khô", "price": "50k - 85k", "region": "Đà Nẵng", "desc": "Thịt heo hai đầu da, rau sống tươi, chấm mắm nêm."},
+        {"name": "Bún chả cá Đà Nẵng", "group": "Món nước", "price": "35k - 55k", "region": "Đà Nẵng", "desc": "Chả cá thu dai ngọt, nước dùng chua ngọt bí đỏ cà chua."},
+        {"name": "Bánh xèo nem lụi", "group": "Cuốn & khô", "price": "40k - 70k", "region": "Đà Nẵng", "desc": "Vỏ giòn rụm, nhân tôm thịt, nước lèo gan đậu phộng."},
+    ],
+    "hồ chí minh": [
+        {"name": "Cơm Tấm Sườn Bì Chả", "group": "Cơm", "price": "35k - 65k", "region": "TP. Hồ Chí Minh", "desc": "Sườn nướng mật ong, bì, chả trứng, mỡ hành và nước mắm kẹo."},
+        {"name": "Hủ tiếu Nam Vang", "group": "Món nước", "price": "40k - 60k", "region": "TP. Hồ Chí Minh", "desc": "Nước dùng ngọt thanh, thịt băm, tôm, trứng cút."},
+        {"name": "Bánh mì Sài Gòn", "group": "Cuốn & khô", "price": "20k - 40k", "region": "TP. Hồ Chí Minh", "desc": "Ổ giòn đầy ắp chả lụa, thịt nguội, đồ chua, sốt bơ pate."},
+        {"name": "Bột chiên trứng", "group": "Món mặn", "price": "25k - 40k", "region": "TP. Hồ Chí Minh", "desc": "Bột chiên giòn rụm ngoài mềm trong, ăn kèm đu đủ bào."},
+    ],
+    "đà lạt": [
+        {"name": "Bánh căn Đà Lạt", "group": "Món mặn", "price": "30k - 50k", "region": "Đà Lạt", "desc": "Bánh căn trứng nóng hổi chấm nước mắm xíu mại hành lá."},
+        {"name": "Lẩu gà lá é", "group": "Lẩu & nướng", "price": "150k - 250k", "region": "Đà Lạt", "desc": "Ấm nóng giữa trời lạnh, vị lá é thơm cay thanh mát."},
+        {"name": "Bánh tráng nướng", "group": "Cuốn & khô", "price": "20k - 35k", "region": "Đà Lạt", "desc": "Pizza Đà Lạt với trứng cút, hành lá, xúc xích, phô mai."},
+        {"name": "Bánh ướt lòng gà", "group": "Cuốn & khô", "price": "35k - 55k", "region": "Đà Lạt", "desc": "Bánh ướt dẻo ăn kèm gà xé, lòng gà và nước mắm chua ngọt."},
+    ],
+    "ninh bình": [
+        {"name": "Cơm cháy Ninh Bình", "group": "Cơm", "price": "40k - 80k", "region": "Ninh Bình", "desc": "Cơm cháy giòn tan rưới sốt dê đậm đà hoặc chà bông."},
+        {"name": "Thịt dê tái chanh", "group": "Lẩu & nướng", "price": "120k - 200k", "region": "Ninh Bình", "desc": "Đặc sản dê núi thơm mềm, chấm tương bần gừng sả."},
+        {"name": "Miến lươn Ninh Bình", "group": "Món nước", "price": "35k - 55k", "region": "Ninh Bình", "desc": "Lươn đồng chiên giòn hoặc xào mềm, nước dùng ngọt thanh."},
+        {"name": "Bún mọc Kim Sơn", "group": "Món nước", "price": "30k - 45k", "region": "Ninh Bình", "desc": "Mọc thịt dai giòn, nước dùng thanh nhẹ dễ ăn."},
+    ],
+    "vĩnh phúc": [
+        {"name": "Thịt trâu nấu lá lồm", "group": "Món mặn", "price": "120k - 200k", "region": "Vĩnh Phúc", "desc": "Món đặc sản vùng núi chua thanh, thơm mùi lá lồm."},
+        {"name": "Su su Tam Đảo xào tỏi", "group": "Món chay", "price": "40k - 65k", "region": "Vĩnh Phúc", "desc": "Ngọn su su non giòn ngọt đặc trưng khí hậu Tam Đảo."},
+        {"name": "Cá thính Lập Thạch", "group": "Món mặn", "price": "60k - 100k", "region": "Vĩnh Phúc", "desc": "Cá ướp thính lên men chua nhẹ, rán thơm giòn."},
+        {"name": "Bánh trùng mật mía", "group": "Tráng miệng", "price": "20k - 35k", "region": "Vĩnh Phúc", "desc": "Bánh nếp dẻo ngọt ấm vị mật mía và gừng tươi."},
+    ],
+    "hải phòng": [
+        {"name": "Bánh đa cua Hải Phòng", "group": "Món nước", "price": "35k - 55k", "region": "Hải Phòng", "desc": "Sợi bánh đa đỏ dai, gạch cua béo, chả lá lốt, tóp mỡ."},
+        {"name": "Bánh mì que cay", "group": "Cuốn & khô", "price": "15k - 30k", "region": "Hải Phòng", "desc": "Pate béo ngậy, nướng giòn rụm chấm chí chương cay."},
+        {"name": "Bún cá cay Hải Phòng", "group": "Món nước", "price": "35k - 55k", "region": "Hải Phòng", "desc": "Cá chiên giòn, chả cá, dọc mùng, vị cay tê ấm bụng."},
+    ],
+}
 
+
+def get_local_specialties(location_text: str):
+    loc = str(location_text or "").lower().strip()
+    if not loc:
+        return []
+    # Khớp theo tên tỉnh/thành hoặc từ khóa phổ biến
+    aliases = {
+        "cầu giấy": "hà nội",
+        "phú diễn": "hà nội",
+        "sài gòn": "hồ chí minh",
+        "tphcm": "hồ chí minh",
+        "tp. hồ chí minh": "hồ chí minh",
+        "tam đảo": "vĩnh phúc",
+    }
+    for kw, target in aliases.items():
+        if kw in loc:
+            return LOCAL_SPECIALTIES[target]
+    for city, dishes in LOCAL_SPECIALTIES.items():
+        if city in loc:
+            return dishes
+    return []
 ALL_GROUPS = ["Tất cả", "Món chay", "Món mặn", "Cơm", "Món nước", "Cuốn & khô", "Lẩu & nướng", "Tráng miệng"]
 
 
@@ -365,6 +435,20 @@ if location_choice == "Khác (tự nhập)":
     active_location = custom_loc.strip() or "Hà Nội"
 else:
     active_location = st.session_state.get("gps_coords", location_choice)
+specialties = get_local_specialties(active_location)
+if specialties:
+    st.markdown(f"**✨ Đặc sản gợi ý tại {active_location}:**")
+    sp_cols = st.columns(min(len(specialties), 4))
+    for i, sp in enumerate(specialties):
+        with sp_cols[i % len(sp_cols)]:
+            if st.button(f"📍 {sp['name']}", key=f"sp_{active_location}_{i}", use_container_width=True):
+                st.session_state["current_dish"] = sp
+                st.session_state["show_recipe"] = False
+                st.rerun()
+elif location_choice == "Khác (tự nhập)" and custom_loc.strip():
+    map_local_url = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"đặc sản {active_location}")
+    st.info(f"Chưa có danh sách đặc sản sẵn cho **{active_location}** — bạn có thể xem nhanh quán nổi tiếng quanh đó:")
+    st.link_button(f"🔍 Tìm đặc sản {active_location} trên Maps", map_local_url)
 
 map_url = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{dish_name} quán gần {active_location}")
 shopee_url = "https://shopeefood.vn/search?q=" + urllib.parse.quote(dish_name)
