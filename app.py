@@ -77,6 +77,13 @@ if banner_file:
         f'<style>.hero-wrap {{ background: linear-gradient(110deg, rgba(43, 30, 20, 0.78) 0%, rgba(69, 49, 34, 0.48) 55%, rgba(43, 30, 20, 0.68) 100%), url("data:{mime};base64,{b64_banner}") center/cover no-repeat !important; }}</style>',
         unsafe_allow_html=True,
     )
+    st.markdown(
+    '<style>'
+    '.hero-wrap, .hero-wrap *, .hero-wrap p, .hero-wrap div, .hero-wrap span, .hero-wrap .hero-eyebrow, .hero-wrap .hero-title, .hero-wrap .hero-sub { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; opacity: 1 !important; }'
+    '.hero-wrap .hero-sub { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65) !important; font-weight: 600 !important; }'
+    '</style>',
+    unsafe_allow_html=True,
+)
 # ==========================================
 # DỮ LIỆU MÓN ĂN
 # ==========================================
